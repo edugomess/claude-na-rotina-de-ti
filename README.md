@@ -1,4 +1,4 @@
-# Claude na rotina de TI
+# Claude na rotina de TI - https://l1nq.com/QtlHZq1
 
 **Download rápido:** [pasta no Google Drive](https://drive.google.com/drive/folders/1wrNYOaRJGUaav_UhsNFAR2ZCElq7SN9w) com a cartilha, a skill e o kit do harness.
 
