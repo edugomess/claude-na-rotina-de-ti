@@ -1,5 +1,7 @@
 # Claude na rotina de TI
 
+**Download rápido:** [pasta no Google Drive](https://drive.google.com/drive/folders/10X4b0k5RnRYZbxgwECZDN3j5DWR3fz2V) com a cartilha, a skill e o kit do harness.
+
 Material do treinamento prático "Claude na rotina de TI" e o harness de assessment de nuvem usado no bônus do dia.
 
 ## Conteúdo
