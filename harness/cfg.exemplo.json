@@ -1,0 +1,54 @@
+{
+  "orgName": "Empresa Exemplo",
+  "orgShort": "Empresa Exemplo",
+  "deOrg": "da Empresa Exemplo",
+  "oOrg": "a Empresa Exemplo",
+  "orgDomain": "exemplo.com.br",
+  "orgId": "123456789012",
+  "filePrefix": "EXEMPLO",
+  "triggerId": "",
+  "summary": {
+    "uses": "A Empresa Exemplo usa o Google Cloud para dados e análises, ERP, integrações e o site institucional (texto de exemplo: escreva só o que os dados mostram).",
+    "strengths": "Texto de exemplo: descreva os pontos fortes que o inventário comprova."
+  },
+  "domains": [
+    {
+      "name": "Infraestrutura",
+      "note": "serviços e migração",
+      "re": "infra|security|hub|observab|shared"
+    },
+    {
+      "name": "ERP",
+      "note": "sistemas de gestão",
+      "re": "erp|sap"
+    },
+    {
+      "name": "Dados",
+      "note": "dados e analytics",
+      "re": "data|analytics|dl-|bq"
+    },
+    {
+      "name": "Digital",
+      "note": "site e aplicações",
+      "re": "web|digital|app-"
+    }
+  ],
+  "vpnGroups": [
+    [
+      "filial",
+      "Filial"
+    ],
+    [
+      "parceiro",
+      "Parceiro"
+    ]
+  ],
+  "roles": [],
+  "dcPattern": "(^|[-_])(dc|addc|ad|ldap|domain)\\d*($|[-_])|vm-dc",
+  "matchOrder": [
+    "ERP",
+    "Digital",
+    "Dados",
+    "Infraestrutura"
+  ]
+}

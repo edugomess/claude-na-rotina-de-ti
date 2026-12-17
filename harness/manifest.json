@@ -1,0 +1,216 @@
+{
+ "version": 1,
+ "descricao": "Harness do Assessment de Nuvem: cada módulo coleta (somente leitura), converte e grava um documento do painel. Rode só o que precisa. Hoje só a nuvem gcp tem módulos; azure e aws entram como novos módulos com o campo nuvem.",
+ "modulos": {
+  "recursos": {
+   "titulo": "Recursos (inventário)",
+   "coleta": {
+    "tipo": "console_csv",
+    "onde": "https://console.cloud.google.com/iam-admin/asset-inventory/resources?organizationId={ORG_ID}",
+    "gera": "Relatório da pesquisa de recursos*.csv"
+   },
+   "build": {
+    "script": "build_data.py",
+    "args": "<csv> painel/data"
+   },
+   "grava": [
+    "inventory/meta",
+    "inventory/projects",
+    "inventory/compute",
+    "inventory/network",
+    "inventory/data",
+    "inventory/apps",
+    "inventory/identity",
+    "history/<data>"
+   ],
+   "autorizacao": "downloads",
+   "depende_de": [],
+   "atualizacao": "diaria",
+   "paineis": [
+    "template",
+    "custom"
+   ],
+   "nuvem": "gcp"
+  },
+  "iam": {
+   "titulo": "Contas e acessos (IAM)",
+   "coleta": {
+    "tipo": "console_csv",
+    "onde": "https://console.cloud.google.com/iam-admin/asset-inventory/policies?organizationId={ORG_ID}",
+    "gera": "Relatório de pesquisa de políticas do IAM*.csv"
+   },
+   "build": {
+    "script": "build_iam.py",
+    "args": "<csv> painel/data --inventory <csv recursos> --domain {DOMINIOS}"
+   },
+   "grava": [
+    "inventory/access"
+   ],
+   "autorizacao": "downloads_iam",
+   "depende_de": [],
+   "recomenda": [
+    "recursos"
+   ],
+   "atualizacao": "diaria_opcional",
+   "paineis": [
+    "template",
+    "custom"
+   ],
+   "nuvem": "gcp"
+  },
+  "patches": {
+   "titulo": "Patches e vulnerabilidades",
+   "coleta": {
+    "tipo": "cloud_shell",
+    "script": "collect_patch.sh",
+    "uso": "bash collect_patch.sh {ESCOPO} {PREFIXO}",
+    "gera": "<prefixo>-patch.tgz e <prefixo>-vuln.tgz"
+   },
+   "build": {
+    "script": "build_patch.py",
+    "args": "<pasta p> painel/data --vuln <pasta v> --date <AAAA-MM-DD>"
+   },
+   "grava": [
+    "inventory/patch"
+   ],
+   "autorizacao": "cloud_shell",
+   "depende_de": [],
+   "atualizacao": "manual",
+   "revisar_antes": "tabela de fim de suporte (LIFE) do build_patch.py, com pesquisa na web",
+   "paineis": [
+    "template",
+    "custom"
+   ],
+   "nuvem": "gcp",
+   "obs": "O documento inventory/patch tem limite de 256 KiB: o build_patch.py reduz sozinho a lista de CVEs por VM (campo cvesPorVm); os totais por VM (cv) ficam completos. VM sem VM Manager não tem CVEs. SLES/RHEL sem service pack ficam sem status de suporte."
+  },
+  "apis": {
+   "titulo": "APIs ativas por projeto",
+   "coleta": {
+    "tipo": "cloud_shell",
+    "script": "collect_apis.sh",
+    "uso": "bash collect_apis.sh {ESCOPO} {PREFIXO}",
+    "gera": "<prefixo>-apis.tgz",
+    "fallback": "sem acesso no nível da org: lista os projetos visíveis e roda gcloud services list --enabled em cada um"
+   },
+   "build": {
+    "script": "build_apis.py",
+    "args": "<pasta p> inventory/apis.json --date <AAAA-MM-DD>"
+   },
+   "grava": [
+    "inventory/apis"
+   ],
+   "autorizacao": "cloud_shell",
+   "depende_de": [],
+   "recomenda": [
+    "recursos"
+   ],
+   "atualizacao": "manual",
+   "paineis": [
+    "template",
+    "custom"
+   ],
+   "nuvem": "gcp"
+  },
+  "peerings": {
+   "titulo": "Pares de VPC peering",
+   "coleta": {
+    "tipo": "console_paginas",
+    "onde": "https://console.cloud.google.com/networking/networks/details/<vpc>?project=<projeto>&pageTab=PEERINGS",
+    "gera": "peerings.json montado à mão"
+   },
+   "build": null,
+   "grava": [
+    "inventory/peerings"
+   ],
+   "autorizacao": "nenhuma_alem_de_leitura_no_console",
+   "depende_de": [
+    "recursos"
+   ],
+   "atualizacao": "manual",
+   "opcional": true,
+   "paineis": [
+    "template",
+    "custom"
+   ],
+   "nuvem": "gcp",
+   "obs": "Painéis próprios dependem de D.nets[].peers em inventory/network; se o documento network perder peers/rm/mtu/routers, a malha some."
+  },
+  "custos": {
+   "titulo": "Custos (exportação de faturamento)",
+   "coleta": {
+    "tipo": "cloud_shell",
+    "script": "collect_custos.sh",
+    "uso": "bash collect_custos.sh {PREFIXO} [projeto.dataset]",
+    "gera": "<prefixo>-custos.tgz",
+    "fallback": "sem exportação de faturamento para o BigQuery: grava semExportacao e o painel explica o que habilitar (exportação padrão + bigquery.dataViewer e bigquery.jobUser)"
+   },
+   "build": {
+    "script": "build_custos.py",
+    "args": "<pasta> painel/data --date <AAAA-MM-DD>"
+   },
+   "grava": [
+    "inventory/custos"
+   ],
+   "autorizacao": "cloud_shell",
+   "depende_de": [],
+   "recomenda": [],
+   "atualizacao": "manual",
+   "nota": "Só SELECT no BigQuery (cobrado como consulta comum, poucos MB). Não altera nada no Billing.",
+   "paineis": [
+    "template"
+   ],
+   "nuvem": "gcp"
+  }
+ },
+ "perfis": {
+  "completo": [
+   "recursos",
+   "iam",
+   "patches",
+   "apis",
+   "peerings",
+   "custos"
+  ],
+  "diario": [
+   "recursos",
+   "iam"
+  ],
+  "seguranca": [
+   "iam",
+   "patches"
+  ]
+ },
+ "ordem_padrao": [
+  "recursos",
+  "iam",
+  "patches",
+  "apis",
+  "peerings",
+  "custos"
+ ],
+ "regras": [
+  "Somente leitura na nuvem do cliente; nada é alterado.",
+  "Uma autorização (OK) por organização e por tipo (downloads, downloads_iam, cloud_shell). Vale só para aquela org.",
+  "Nunca digitar senha nem logar pelo usuário.",
+  "Cada módulo grava só os próprios documentos; os outros ficam intocados.",
+  "Painéis 'custom' só recebem módulos com paineis incluindo 'custom'.",
+  "Qualquer organização (interna ou de cliente): basta pedir e logar com a conta que enxerga a org; o cliente é criado com run.py add e ganha painel de template.",
+  "Todo painel novo gerado pelo template já sai com o botão 'Baixar HTML' (make_page.py aplica dl/inject). Em painel próprio, rode dl/inject.py e declare a capacidade downloads.",
+  "Cada módulo tem o campo nuvem e cada cliente também. O plano só inclui módulos da nuvem do cliente e avisa quando o módulo ainda não existe para ela.",
+  "Antes de qualquer comando no Cloud Shell, rodar \"gcloud config get-value account\" e conferir que é a conta do cliente (campo conta_google). O Cloud Shell abre na conta padrão do Chrome (pode ser o Gmail pessoal, que não enxerga a org: a coleta volta com 0 itens e erro de permissão em erros.txt). Mude com authuser=N na URL; se vier \"(unset)\" ou login do Okta, peça ao usuário para concluir.",
+  "O aviso \"Autorizar o Cloud Shell\" (credenciais para chamadas de API) vale por conta: pedir confirmação no chat antes de clicar, uma vez para cada conta Google.",
+  "Baixar HTML: o gravador (dl/rec.js) não pode usar new Proxy sobre o db da plataforma (objetos congelados quebram e a página fica em \"Carregando…\"); usa cópias de objeto simples. Testar o painel no Chrome real depois de publicar."
+ ],
+ "nuvens": {
+  "gcp": {
+   "status": "pronto"
+  },
+  "azure": {
+   "status": "planejado, sem módulos"
+  },
+  "aws": {
+   "status": "planejado, sem módulos"
+  }
+ }
+}

@@ -1,0 +1,56 @@
+
+:is(#topologia,#zstage) .archwrap{overflow-x:auto}
+:is(#topologia,#zstage) .archwrap svg{display:block;width:100%;min-width:900px;height:auto;color:var(--ink);font-family:var(--font)}
+:is(#topologia,#zstage) .arch{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+:is(#topologia,#zstage) .arch figcaption{color:var(--muted);font-size:14px;padding:12px 6px 4px;max-width:90ch}
+:is(#topologia,#zstage) .archlegend{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);align-items:center}
+:is(#topologia,#zstage) .archlegend svg line{stroke-width:2.5}
+:is(#topologia,#zstage) .pbox .bx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+:is(#topologia,#zstage) .pbox.crit .bx{stroke:var(--crit)}
+:is(#topologia,#zstage) .pbox.hub .bx{fill:var(--surface2);stroke:var(--brand);stroke-width:2.5}
+:is(#topologia,#zstage) a:hover .pbox .bx{stroke:var(--brand);stroke-width:2.5}
+:is(#topologia,#zstage) .pt{font-family:var(--mono);font-size:12px;font-weight:500;fill:var(--ink)}
+:is(#topologia,#zstage) .ps{font-size:11px;fill:var(--muted)}
+:is(#topologia,#zstage) .ps.bad{fill:var(--crit);font-weight:700}:is(#topologia,#zstage) .ps.good{fill:var(--ok);font-weight:700}
+:is(#topologia,#zstage) .cs{font-size:11px;fill:var(--muted)}
+:is(#topologia,#zstage) .ext rect{fill:var(--surface2);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+:is(#topologia,#zstage) .ext.down rect{stroke:var(--crit)}
+:is(#topologia,#zstage) .chip{fill:var(--na-bg)}:is(#topologia,#zstage) .chipt{font-size:10px;fill:var(--muted);font-weight:500}
+:is(#topologia,#zstage) .chip.crit{fill:var(--crit-bg)}:is(#topologia,#zstage) .chipt.crit{fill:var(--crit);font-weight:700}
+:is(#topologia,#zstage) .chip.ok{fill:var(--ok-bg)}:is(#topologia,#zstage) .chipt.ok{fill:var(--ok);font-weight:700}
+:is(#topologia,#zstage) .chip.med{fill:var(--med-bg)}:is(#topologia,#zstage) .chipt.med{fill:var(--med);font-weight:700}
+:is(#topologia,#zstage) .chipa:hover .chip{stroke:var(--brand);stroke-width:1.5}
+:is(#topologia,#zstage) .e-vpn{fill:none;stroke:var(--ok);stroke-width:2}
+:is(#topologia,#zstage) .e-vpndown{fill:none;stroke:var(--crit);stroke-width:2;stroke-dasharray:6 5}
+:is(#topologia,#zstage) .e-peer{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:2 4}
+:is(#topologia,#zstage) .srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+:is(#topologia,#zstage) .srow .search{margin-bottom:0;flex:1 1 240px}
+:is(#topologia,#zstage) .blk{margin-bottom:8px}
+
+nav.top a.hl{box-shadow:inset 0 0 0 1.5px var(--brand);color:var(--brand);font-weight:700}
+nav.top a.hl.cur{color:var(--on-brand)}
+section.feature{padding-top:36px}
+.feat{background:var(--surface);border:1.5px solid var(--brand);border-radius:18px;padding:24px 22px 18px;box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 10%,transparent)}
+.feat-eye{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--brand)}
+@media(max-width:560px){.feat{padding:18px 14px 12px}}
+.tkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.tkpis a{background:var(--surface2);border-radius:10px;padding:10px 12px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.tkpis a:hover{border-color:var(--brand)}
+.tkpis b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tkpis span{font-size:12px;color:var(--muted)}
+.tkpis a.bad b{color:var(--crit)}
+.tins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:8px 16px;margin:0 0 16px;padding:0;list-style:none}
+.tins li{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--surface2);border-left:4px solid var(--muted)}
+.tins li.crit{border-left-color:var(--crit)}.tins li.med{border-left-color:var(--med)}.tins li.ok{border-left-color:var(--ok)}
+.rb2{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.rh{font-size:14px;font-weight:700;fill:var(--ink)}
+.gwb .bx{fill:var(--surface);stroke:var(--ok);stroke-width:1.6}
+.gwb.down .bx{stroke:var(--crit)}
+.gwb.cls .bx{stroke-dasharray:5 3}
+.rtb .bx{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+a:hover .gwb .bx,a:hover .rtb .bx{stroke:var(--brand);stroke-width:2.4}
+.e-gw{fill:none;stroke:var(--brand);stroke-width:1.4;stroke-dasharray:3 3;opacity:.7}
+.e-ic{fill:none;stroke:var(--brand);stroke-width:3}
+.ext.ic rect{stroke:var(--brand);stroke-dasharray:none}
+.ext.inet rect{stroke:var(--high)}
+.sx{font-family:var(--mono);font-size:10px;fill:var(--muted)}

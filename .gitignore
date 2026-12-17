@@ -1,0 +1,9 @@
+# dados reais de assessment nunca entram no repositório
+harness/clients/*
+!harness/clients/exemplo.json
+painel/
+exports/
+*.csv
+*.tgz
+cfg.json
+page.html

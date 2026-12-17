@@ -1,0 +1,23 @@
+{
+ "slug": "exemplo",
+ "nome": "Empresa Exemplo",
+ "org_id": "123456789012",
+ "dominios": ["exemplo.com.br"],
+ "prefixo": "EXEMPLO",
+ "painel": {"tipo": "template", "url": null},
+ "pasta": "assessment-gcp-exemplo",
+ "trigger_id": null,
+ "autorizacoes": {"downloads": null, "downloads_iam": null, "cloud_shell": null},
+ "modulos": {
+  "recursos": {"ultima": null},
+  "iam": {"ultima": null},
+  "patches": {"ultima": null},
+  "apis": {"ultima": null},
+  "peerings": {"ultima": null},
+  "custos": {"ultima": null}
+ },
+ "escopo": "organizations/123456789012",
+ "conta_google": null,
+ "authuser": null,
+ "nuvem": "gcp"
+}
